@@ -1,5 +1,5 @@
 import { defineCustomElement } from 'vue'
-import BaseButtonComponent from './components/BaseButton.ce.vue'
+import BaseButtonComponent from './components/BaseButton.vue'
 
 // Создаем web components из Vue компонентов
 const BaseButton = defineCustomElement(BaseButtonComponent)
@@ -11,9 +11,6 @@ customElements.define('ce-base-button', BaseButton)
 export {
   BaseButton
 }
-
-// Экспорт типов
-export type { ButtonVariant, ButtonSize } from './index'
 
 // Функция для автоматической регистрации всех компонентов
 export function registerComponents() {
