@@ -53,50 +53,50 @@
     <div class="demo-section">
         <h2 class="demo-title">BaseButton - Варианты</h2>
         <div class="demo-buttons">
-            <ui-base-button variant="primary">Primary Button</ui-base-button>
-            <ui-base-button variant="secondary">Secondary Button</ui-base-button>
-            <ui-base-button variant="danger">Danger Button</ui-base-button>
+            <ce-base-button variant="primary">Primary Button</ce-base-button>
+            <ce-base-button variant="secondary">Secondary Button</ce-base-button>
+            <ce-base-button variant="danger">Danger Button</ce-base-button>
         </div>
         
         <div class="code-block">
-&lt;ui-base-button variant="primary"&gt;Primary Button&lt;/ui-base-button&gt;
-&lt;ui-base-button variant="secondary"&gt;Secondary Button&lt;/ui-base-button&gt;
-&lt;ui-base-button variant="danger"&gt;Danger Button&lt;/ui-base-button&gt;
+&lt;ce-base-button variant="primary"&gt;Primary Button&lt;/ce-base-button&gt;
+&lt;ce-base-button variant="secondary"&gt;Secondary Button&lt;/ce-base-button&gt;
+&lt;ce-base-button variant="danger"&gt;Danger Button&lt;/ce-base-button&gt;
         </div>
     </div>
 
     <div class="demo-section">
         <h2 class="demo-title">BaseButton - Размеры</h2>
         <div class="demo-buttons">
-            <ui-base-button size="sm" variant="primary">Small</ui-base-button>
-            <ui-base-button size="md" variant="primary">Medium</ui-base-button>
-            <ui-base-button size="lg" variant="primary">Large</ui-base-button>
+            <ce-base-button size="sm" variant="primary">Small</ce-base-button>
+            <ce-base-button size="md" variant="primary">Medium</ce-base-button>
+            <ce-base-button size="lg" variant="primary">Large</ce-base-button>
         </div>
         
         <div class="code-block">
-&lt;ui-base-button size="sm" variant="primary"&gt;Small&lt;/ui-base-button&gt;
-&lt;ui-base-button size="md" variant="primary"&gt;Medium&lt;/ui-base-button&gt;
-&lt;ui-base-button size="lg" variant="primary"&gt;Large&lt;/ui-base-button&gt;
+&lt;ce-base-button size="sm" variant="primary"&gt;Small&lt;/ce-base-button&gt;
+&lt;ce-base-button size="md" variant="primary"&gt;Medium&lt;/ce-base-button&gt;
+&lt;ce-base-button size="lg" variant="primary"&gt;Large&lt;/ce-base-button&gt;
         </div>
     </div>
 
     <div class="demo-section">
         <h2 class="demo-title">BaseButton - Disabled состояние</h2>
         <div class="demo-buttons">
-            <ui-base-button variant="primary" disabled>Disabled Primary</ui-base-button>
-            <ui-base-button variant="secondary" disabled>Disabled Secondary</ui-base-button>
+            <ce-base-button variant="primary" disabled>Disabled Primary</ce-base-button>
+            <ce-base-button variant="secondary" disabled>Disabled Secondary</ce-base-button>
         </div>
         
         <div class="code-block">
-&lt;ui-base-button variant="primary" disabled&gt;Disabled Primary&lt;/ui-base-button&gt;
-&lt;ui-base-button variant="secondary" disabled&gt;Disabled Secondary&lt;/ui-base-button&gt;
+&lt;ce-base-button variant="primary" disabled&gt;Disabled Primary&lt;/ce-base-button&gt;
+&lt;ce-base-button variant="secondary" disabled&gt;Disabled Secondary&lt;/ce-base-button&gt;
         </div>
     </div>
 
     <div class="demo-section">
         <h2 class="demo-title">Обработка событий</h2>
         <div class="demo-buttons">
-            <ui-base-button id="event-btn" variant="primary">Нажми меня!</ui-base-button>
+            <ce-base-button id="event-btn" variant="primary">Нажми меня!</ce-base-button>
         </div>
         <div id="event-output" style="margin-top: 1rem; padding: 0.5rem; background: #e5e7eb; border-radius: 0.25rem;">
             События будут отображаться здесь...
@@ -116,7 +116,7 @@ button.addEventListener('click', (event) => {
         // import './dist/ui-components.es.js'
         
         // Для демо импортируем напрямую из src (требует dev server)
-        import './src/web-components.ts'
+        import './shared/ui-components/dist/ui-components.es.js'
         
         // Добавляем обработчики событий
         const eventBtn = document.getElementById('event-btn');

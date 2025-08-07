@@ -4,7 +4,7 @@ import '@shared/ui-components/web-components'
 // Функция для получения информации о доступных компонентах
 export function getAvailableComponents() {
   return {
-    'ui-base-button': {
+    'ce-base-button': {
       name: 'BaseButton',
       description: 'Кнопка с различными вариантами и размерами',
       props: {
@@ -21,7 +21,7 @@ export function getAvailableComponents() {
 declare global {
   namespace JSX {
     interface IntrinsicElements {
-      'ui-base-button': {
+      'ce-base-button': {
         variant?: 'primary' | 'secondary' | 'danger'
         size?: 'sm' | 'md' | 'lg'
         disabled?: boolean

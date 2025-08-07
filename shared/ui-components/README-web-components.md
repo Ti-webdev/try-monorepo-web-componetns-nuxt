@@ -29,8 +29,8 @@ pnpm run build
 </head>
 <body>
     <!-- Ваш контент -->
-    <ui-base-button variant="primary">Кнопка</ui-base-button>
-    <ui-base-button variant="secondary" size="lg">Большая кнопка</ui-base-button>
+    <ce-base-button variant="primary">Кнопка</ce-base-button>
+    <ce-base-button variant="secondary" size="lg">Большая кнопка</ce-base-button>
 
     <!-- Подключение компонентов -->
     <script type="module" src="./ui-components.es.js"></script>
@@ -45,12 +45,12 @@ pnpm run build
 function MyComponent() {
   return (
     <div>
-      <ui-base-button 
+      <ce-base-button 
         variant="primary" 
         onClick={(e) => console.log('Clicked!')}
       >
         React + Web Components
-      </ui-base-button>
+      </ce-base-button>
     </div>
   );
 }
@@ -77,9 +77,9 @@ import './ui-components.es.js';
 
 ```html
 <!-- component.html -->
-<ui-base-button variant="primary" (click)="handleClick()">
+<ce-base-button variant="primary" (click)="handleClick()">
   Angular + Web Components
-</ui-base-button>
+</ce-base-button>
 ```
 
 ### В Vanilla JavaScript
@@ -89,7 +89,7 @@ import './ui-components.es.js';
 import './ui-components.es.js';
 
 // Создание элементов программно
-const button = document.createElement('ui-base-button');
+const button = document.createElement('ce-base-button');
 button.setAttribute('variant', 'primary');
 button.textContent = 'Динамическая кнопка';
 button.addEventListener('click', () => {
@@ -101,7 +101,7 @@ document.body.appendChild(button);
 
 ## Доступные компоненты
 
-### `<ui-base-button>`
+### `<ce-base-button>`
 
 Универсальная кнопка с различными вариантами оформления.
 
@@ -117,20 +117,20 @@ document.body.appendChild(button);
 
 ```html
 <!-- Основные варианты -->
-<ui-base-button variant="primary">Primary</ui-base-button>
-<ui-base-button variant="secondary">Secondary</ui-base-button>
-<ui-base-button variant="danger">Danger</ui-base-button>
+<ce-base-button variant="primary">Primary</ce-base-button>
+<ce-base-button variant="secondary">Secondary</ce-base-button>
+<ce-base-button variant="danger">Danger</ce-base-button>
 
 <!-- Размеры -->
-<ui-base-button size="sm">Маленькая</ui-base-button>
-<ui-base-button size="md">Средняя</ui-base-button>
-<ui-base-button size="lg">Большая</ui-base-button>
+<ce-base-button size="sm">Маленькая</ce-base-button>
+<ce-base-button size="md">Средняя</ce-base-button>
+<ce-base-button size="lg">Большая</ce-base-button>
 
 <!-- Отключенная -->
-<ui-base-button disabled>Отключена</ui-base-button>
+<ce-base-button disabled>Отключена</ce-base-button>
 
 <!-- С обработчиком событий -->
-<ui-base-button id="my-btn" variant="primary">Кликни меня</ui-base-button>
+<ce-base-button id="my-btn" variant="primary">Кликни меня</ce-base-button>
 <script>
 document.getElementById('my-btn').addEventListener('click', (e) => {
     alert('Кнопка нажата!');

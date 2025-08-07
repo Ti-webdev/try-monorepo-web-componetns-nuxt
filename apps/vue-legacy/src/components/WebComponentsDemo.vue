@@ -32,14 +32,14 @@
         </div>
 
         <div class="live-demo">
-          <ui-base-button 
+          <ce-base-button 
             :variant="selectedVariant"
             :size="selectedSize"
             :disabled="isDisabled"
             @click="handleDemoClick"
           >
             {{ buttonText }}
-          </ui-base-button>
+          </ce-base-button>
         </div>
       </div>
 

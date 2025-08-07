@@ -47,42 +47,42 @@
           <div class="component-demo">
             <h3>Основные варианты</h3>
             <div class="buttons-row">
-              <ui-base-button variant="primary" @click="handleWebComponentClick('Primary')">
+              <ce-base-button variant="primary" @click="handleWebComponentClick('Primary')">
                 Primary кнопка
-              </ui-base-button>
-              <ui-base-button variant="secondary" @click="handleWebComponentClick('Secondary')">
+              </ce-base-button>
+              <ce-base-button variant="secondary" @click="handleWebComponentClick('Secondary')">
                 Secondary кнопка
-              </ui-base-button>
-              <ui-base-button variant="danger" @click="handleWebComponentClick('Danger')">
+              </ce-base-button>
+              <ce-base-button variant="danger" @click="handleWebComponentClick('Danger')">
                 Danger кнопка
-              </ui-base-button>
+              </ce-base-button>
             </div>
           </div>
 
           <div class="component-demo">
             <h3>Размеры</h3>
             <div class="buttons-row">
-              <ui-base-button size="sm" @click="handleWebComponentClick('Small')">
+              <ce-base-button size="sm" @click="handleWebComponentClick('Small')">
                 Маленькая
-              </ui-base-button>
-              <ui-base-button size="md" @click="handleWebComponentClick('Medium')">
+              </ce-base-button>
+              <ce-base-button size="md" @click="handleWebComponentClick('Medium')">
                 Средняя
-              </ui-base-button>
-              <ui-base-button size="lg" @click="handleWebComponentClick('Large')">
+              </ce-base-button>
+              <ce-base-button size="lg" @click="handleWebComponentClick('Large')">
                 Большая
-              </ui-base-button>
+              </ce-base-button>
             </div>
           </div>
 
           <div class="component-demo">
             <h3>Состояния</h3>
             <div class="buttons-row">
-              <ui-base-button @click="handleWebComponentClick('Active')">
+              <ce-base-button @click="handleWebComponentClick('Active')">
                 Активная
-              </ui-base-button>
-              <ui-base-button disabled>
+              </ce-base-button>
+              <ce-base-button disabled>
                 Заблокированная
-              </ui-base-button>
+              </ce-base-button>
             </div>
           </div>
         </div>
@@ -312,7 +312,7 @@ button:hover {
 }
 
 /* Веб-компоненты уже имеют свои стили, но можем добавить общие правила */
-ui-base-button {
+ce-base-button {
   margin: 2px;
 }
 

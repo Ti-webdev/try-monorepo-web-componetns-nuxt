@@ -34,20 +34,20 @@ pnpm build:web-components
 ```vue
 <template>
   <div>
-    <ui-base-button 
+    <ce-base-button 
       variant="primary" 
       size="md" 
       @click="handleClick"
     >
       Нажми меня
-    </ui-base-button>
+    </ce-base-button>
   </div>
 </template>
 ```
 
 ## Доступные компоненты
 
-### ui-base-button
+### ce-base-button
 
 Кнопка с различными вариантами оформления.
 
@@ -63,20 +63,20 @@ pnpm build:web-components
 
 ```html
 <!-- Основные варианты -->
-<ui-base-button variant="primary">Primary кнопка</ui-base-button>
-<ui-base-button variant="secondary">Secondary кнопка</ui-base-button>
-<ui-base-button variant="danger">Danger кнопка</ui-base-button>
+<ce-base-button variant="primary">Primary кнопка</ce-base-button>
+<ce-base-button variant="secondary">Secondary кнопка</ce-base-button>
+<ce-base-button variant="danger">Danger кнопка</ce-base-button>
 
 <!-- Разные размеры -->
-<ui-base-button size="sm">Маленькая</ui-base-button>
-<ui-base-button size="md">Средняя</ui-base-button>
-<ui-base-button size="lg">Большая</ui-base-button>
+<ce-base-button size="sm">Маленькая</ce-base-button>
+<ce-base-button size="md">Средняя</ce-base-button>
+<ce-base-button size="lg">Большая</ce-base-button>
 
 <!-- Заблокированная кнопка -->
-<ui-base-button disabled>Заблокированная</ui-base-button>
+<ce-base-button disabled>Заблокированная</ce-base-button>
 
 <!-- С обработчиком событий -->
-<ui-base-button @click="handleClick">Кликни меня</ui-base-button>
+<ce-base-button @click="handleClick">Кликни меня</ce-base-button>
 ```
 
 ## Преимущества этого подхода

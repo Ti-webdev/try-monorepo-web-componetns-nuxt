@@ -15,16 +15,16 @@ export default defineConfig({
       entry: resolve(__dirname, 'src/web-components.ts'),
       name: 'UIComponents',
       fileName: (format) => `ui-components.${format}.js`,
-      formats: ['es', 'umd']
+      formats: ['es']
     },
     rollupOptions: {
       // Внешние зависимости, которые не должны быть включены в bundle
-      external: ['vue'],
-      output: {
-        globals: {
-          vue: 'Vue'
-        }
-      }
+      // external: ['vue'],
+      // output: {
+      //   globals: {
+      //     vue: 'Vue'
+      //   }
+      // }
     },
     // Генерация типов
     emptyOutDir: true

@@ -2,7 +2,7 @@
   <button 
     :class="buttonClasses"
     :disabled="disabled"
-    @click="$emit('click', $event)"
+    @click.stop="$emit('click', $event)"
   >
     <slot />
   </button>

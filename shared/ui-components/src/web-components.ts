@@ -5,7 +5,7 @@ import BaseButtonComponent from './components/BaseButton.ce.vue'
 const BaseButton = defineCustomElement(BaseButtonComponent)
 
 // Регистрируем компоненты как custom elements
-customElements.define('ui-base-button', BaseButton)
+customElements.define('ce-base-button', BaseButton)
 
 // Экспорт для использования в других проектах
 export {

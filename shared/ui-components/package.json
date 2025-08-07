@@ -12,7 +12,6 @@
     },
     "./web-components": {
       "import": "./dist/ui-components.es.js",
-      "require": "./dist/ui-components.umd.js",
       "types": "./src/web-components.ts"
     }
   },
