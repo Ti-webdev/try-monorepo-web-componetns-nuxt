@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест скомпилированных Web Components</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .demo-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: #f9fafb;
+        }
+        
+        .demo-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        
+        #event-output {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: #e5e7eb;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест скомпилированных UI Web Components</h1>
+    
+    <div class="demo-section">
+        <h2>BaseButton - Варианты</h2>
+        <div class="demo-buttons">
+            <ui-base-button variant="primary">Primary Button</ui-base-button>
+            <ui-base-button variant="secondary">Secondary Button</ui-base-button>
+            <ui-base-button variant="danger">Danger Button</ui-base-button>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>BaseButton - Размеры</h2>
+        <div class="demo-buttons">
+            <ui-base-button size="sm" variant="primary">Small</ui-base-button>
+            <ui-base-button size="md" variant="primary">Medium</ui-base-button>
+            <ui-base-button size="lg" variant="primary">Large</ui-base-button>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>BaseButton - Disabled состояние</h2>
+        <div class="demo-buttons">
+            <ui-base-button variant="primary" disabled>Disabled Primary</ui-base-button>
+            <ui-base-button variant="secondary" disabled>Disabled Secondary</ui-base-button>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Обработка событий</h2>
+        <div class="demo-buttons">
+            <ui-base-button id="event-btn" variant="primary">Нажми меня!</ui-base-button>
+        </div>
+        <div id="event-output">
+            События будут отображаться здесь...
+        </div>
+    </div>
+
+    <!-- Подключение скомпилированных web components -->
+    <script type="module" src="./dist/ui-components.es.js"></script>
+    <script>
+        // Добавляем обработчики событий
+        document.addEventListener('DOMContentLoaded', () => {
+            const eventBtn = document.getElementById('event-btn');
+            const eventOutput = document.getElementById('event-output');
+            let clickCount = 0;
+            
+            eventBtn.addEventListener('click', (event) => {
+                clickCount++;
+                eventOutput.innerHTML = `Кнопка была нажата ${clickCount} раз(а). Последнее нажатие: ${new Date().toLocaleTimeString()}`;
+            });
+        });
+    </script>
+</body>
+</html>
