@@ -38,15 +38,75 @@
           ></textarea>
         </div>
       </section>
+
+      <section class="web-components-demo">
+        <h2>Демонстрация Web Components</h2>
+        <p>Эти кнопки созданы как веб-компоненты из shared/ui-components:</p>
+        
+        <div class="web-components-grid">
+          <div class="component-demo">
+            <h3>Основные варианты</h3>
+            <div class="buttons-row">
+              <ui-base-button variant="primary" @click="handleWebComponentClick('Primary')">
+                Primary кнопка
+              </ui-base-button>
+              <ui-base-button variant="secondary" @click="handleWebComponentClick('Secondary')">
+                Secondary кнопка
+              </ui-base-button>
+              <ui-base-button variant="danger" @click="handleWebComponentClick('Danger')">
+                Danger кнопка
+              </ui-base-button>
+            </div>
+          </div>
+
+          <div class="component-demo">
+            <h3>Размеры</h3>
+            <div class="buttons-row">
+              <ui-base-button size="sm" @click="handleWebComponentClick('Small')">
+                Маленькая
+              </ui-base-button>
+              <ui-base-button size="md" @click="handleWebComponentClick('Medium')">
+                Средняя
+              </ui-base-button>
+              <ui-base-button size="lg" @click="handleWebComponentClick('Large')">
+                Большая
+              </ui-base-button>
+            </div>
+          </div>
+
+          <div class="component-demo">
+            <h3>Состояния</h3>
+            <div class="buttons-row">
+              <ui-base-button @click="handleWebComponentClick('Active')">
+                Активная
+              </ui-base-button>
+              <ui-base-button disabled>
+                Заблокированная
+              </ui-base-button>
+            </div>
+          </div>
+        </div>
+
+        <div class="click-info" v-if="lastClickedButton">
+          <p><strong>Последняя нажатая кнопка:</strong> {{ lastClickedButton }}</p>
+        </div>
+      </section>
+
+      <!-- Интерактивная демонстрация -->
+      <WebComponentsDemo />
     </main>
   </div>
 </template>
 
 <script>
 import { ref, reactive } from 'vue'
+import WebComponentsDemo from './components/WebComponentsDemo.vue'
 
 export default {
   name: 'App',
+  components: {
+    WebComponentsDemo
+  },
   setup() {
     // Реактивные данные с Composition API
     const title = ref('Vue 2.7 Legacy приложение')
@@ -59,6 +119,9 @@ export default {
       age: 25,
       bio: 'Разработчик Vue.js'
     })
+
+    // Состояние для демонстрации веб-компонентов
+    const lastClickedButton = ref('')
 
     // Методы
     const increment = () => {
@@ -73,14 +136,21 @@ export default {
       count.value = 0
     }
 
+    const handleWebComponentClick = (buttonName) => {
+      lastClickedButton.value = buttonName
+      console.log(`Нажата веб-компонент кнопка: ${buttonName}`)
+    }
+
     return {
       title,
       description,
       count,
       user,
+      lastClickedButton,
       increment,
       decrement,
-      reset
+      reset,
+      handleWebComponentClick
     }
   }
 }
@@ -197,8 +267,53 @@ button:hover {
   box-shadow: 0 0 0 2px rgba(66, 184, 131, 0.2);
 }
 
-.components-demo {
+.web-components-demo {
   text-align: left;
+}
+
+.web-components-grid {
+  display: grid;
+  gap: 30px;
+  margin: 20px 0;
+}
+
+.component-demo {
+  padding: 20px;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  background: white;
+}
+
+.component-demo h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+.buttons-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.click-info {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f0f8ff;
+  border: 1px solid #87ceeb;
+  border-radius: 5px;
+  color: #2c3e50;
+}
+
+.click-info p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Веб-компоненты уже имеют свои стили, но можем добавить общие правила */
+ui-base-button {
+  margin: 2px;
 }
 
 @media (max-width: 600px) {
@@ -212,6 +327,15 @@ button:hover {
   
   .header p {
     font-size: 1rem;
+  }
+
+  .buttons-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .web-components-grid {
+    gap: 20px;
   }
 }
 </style>
