@@ -1,5 +1,5 @@
 {
-  "name": "web-app",
+  "name": "@apps/web-app",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,19 +7,17 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
-    "clean": "rm -rf .nuxt .output dist"
+    "postinstall": "nuxt prepare"
   },
   "devDependencies": {
-    "@nuxt/devtools": "^1.0.8",
-    "nuxt": "^3.13.0",
-    "vue-tsc": "^2.0.0",
-    "typescript": "^5.3.3"
+    "@nuxt/devtools": "latest",
+    "@nuxtjs/tailwindcss": "^6.10.0",
+    "nuxt": "^3.8.0"
   },
   "dependencies": {
-    "@nuxtjs/tailwindcss": "^6.12.1",
-    "vue": "^3.4.0",
-    "vue-router": "^4.2.0"
+    "@shared/ui-components": "workspace:*",
+    "@shared/business-logic": "workspace:*",
+    "pinia": "^2.1.0",
+    "@pinia/nuxt": "^0.5.1"
   }
 }

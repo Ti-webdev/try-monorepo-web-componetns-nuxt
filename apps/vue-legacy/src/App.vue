@@ -94,6 +94,9 @@
 
       <!-- Интерактивная демонстрация -->
       <WebComponentsDemo />
+      
+      <!-- Демонстрация бизнес-логики -->
+      <BusinessLogicDemo />
     </main>
   </div>
 </template>
@@ -101,11 +104,13 @@
 <script>
 import { ref, reactive } from 'vue'
 import WebComponentsDemo from './components/WebComponentsDemo.vue'
+import BusinessLogicDemo from './components/BusinessLogicDemo.vue'
 
 export default {
   name: 'App',
   components: {
-    WebComponentsDemo
+    WebComponentsDemo,
+    BusinessLogicDemo
   },
   setup() {
     // Реактивные данные с Composition API

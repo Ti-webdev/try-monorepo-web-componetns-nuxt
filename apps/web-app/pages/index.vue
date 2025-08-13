@@ -73,12 +73,21 @@
             <li>• Используйте общие компоненты через импорты</li>
           </ul>
           
-          <div class="mt-4">
+          <div class="mt-4 space-y-2">
             <NuxtLink 
               to="/components" 
               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
             >
               Посмотреть демонстрацию компонентов →
+            </NuxtLink>
+            
+            <br>
+            
+            <NuxtLink 
+              to="/business-logic" 
+              class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
+            >
+              Демонстрация бизнес-логики →
             </NuxtLink>
           </div>
         </div>

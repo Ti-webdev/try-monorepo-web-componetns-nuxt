@@ -10,7 +10,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "pnpm --recursive typecheck",
     "clean": "pnpm --recursive clean",
-    "test": "pnpm --recursive test"
+    "test": "pnpm --recursive test",
+    "install:all": "pnpm install && pnpm --recursive install"
   },
   "workspaces": [
     "apps/*",

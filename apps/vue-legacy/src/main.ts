@@ -1,10 +1,13 @@
 import Vue from 'vue'
 import App from './App.vue'
-// Инициализация веб-компонентов
+import pinia from './plugins/pinia'
 import './web-components'
 
-Vue.config.productionTip = false
+// Инициализация Pinia
+Vue.use(pinia)
 
+// Создание приложения
 new Vue({
-  render: h => h(App),
+  pinia,
+  render: h => h(App)
 }).$mount('#app')
