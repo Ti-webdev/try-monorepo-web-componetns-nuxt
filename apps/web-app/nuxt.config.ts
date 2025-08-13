@@ -9,8 +9,6 @@ export default defineNuxtConfig({
   typescript: {
     strict: true
   },
-  alias: {
-    '@shared': '../shared'
-  }
+  "ssr": false
 })
 

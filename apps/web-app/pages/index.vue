@@ -73,12 +73,18 @@
             <li>• Используйте общие компоненты через импорты</li>
           </ul>
           
-          <div class="mt-4">
+          <div class="mt-4 space-x-4">
             <NuxtLink 
               to="/components" 
               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
             >
               Посмотреть демонстрацию компонентов →
+            </NuxtLink>
+            <NuxtLink 
+              to="/performance" 
+              class="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors"
+            >
+              Тест производительности (750 компонентов) ⚡
             </NuxtLink>
           </div>
         </div>

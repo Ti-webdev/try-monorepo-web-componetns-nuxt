@@ -94,6 +94,16 @@
 
       <!-- Интерактивная демонстрация -->
       <WebComponentsDemo />
+
+      <!-- Тест производительности -->
+      <section class="performance-section">
+        <h2>Тест производительности</h2>
+        <p>Протестируйте рендеринг и производительность 750 веб-компонентов</p>
+        <button @click="showPerformanceTest = !showPerformanceTest" class="performance-toggle">
+          {{ showPerformanceTest ? 'Скрыть тест' : 'Показать тест производительности' }}
+        </button>
+        <PerformanceTest v-if="showPerformanceTest" />
+      </section>
     </main>
   </div>
 </template>
@@ -101,11 +111,13 @@
 <script>
 import { ref, reactive } from 'vue'
 import WebComponentsDemo from './components/WebComponentsDemo.vue'
+import PerformanceTest from './components/PerformanceTest.vue'
 
 export default {
   name: 'App',
   components: {
-    WebComponentsDemo
+    WebComponentsDemo,
+    PerformanceTest
   },
   setup() {
     // Реактивные данные с Composition API
@@ -122,6 +134,7 @@ export default {
 
     // Состояние для демонстрации веб-компонентов
     const lastClickedButton = ref('')
+    const showPerformanceTest = ref(false)
 
     // Методы
     const increment = () => {
@@ -147,6 +160,7 @@ export default {
       count,
       user,
       lastClickedButton,
+      showPerformanceTest,
       increment,
       decrement,
       reset,
@@ -314,6 +328,19 @@ button:hover {
 /* Веб-компоненты уже имеют свои стили, но можем добавить общие правила */
 ce-base-button {
   margin: 2px;
+}
+
+.performance-section {
+  text-align: center;
+}
+
+.performance-toggle {
+  background: #7c3aed;
+  margin-bottom: 2rem;
+}
+
+.performance-toggle:hover {
+  background: #6d28d9;
 }
 
 @media (max-width: 600px) {
