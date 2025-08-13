@@ -56,7 +56,7 @@
       <div class="settings">
         <div class="setting-item">
           <label>Тема:</label>
-          <select v-model="appStore.theme" @change="appStore.setTheme($event.target.value)">
+          <select v-model="theme">
             <option value="light">Светлая</option>
             <option value="dark">Темная</option>
             <option value="system">Системная</option>
@@ -65,7 +65,7 @@
         
         <div class="setting-item">
           <label>Язык:</label>
-          <select v-model="appStore.language" @change="appStore.setLanguage($event.target.value)">
+          <select v-model="language">
             <option value="ru">Русский</option>
             <option value="en">English</option>
           </select>
@@ -73,21 +73,21 @@
         
         <div class="setting-item">
           <label>Боковая панель:</label>
-          <button @click="appStore.toggleSidebar">
-            {{ appStore.sidebarCollapsed ? 'Развернуть' : 'Свернуть' }}
+          <button @click="handleToggleSidebar">
+            {{ sidebarCollapsed ? 'Развернуть' : 'Свернуть' }}
           </button>
         </div>
       </div>
       
       <button @click="addTestNotification">Добавить уведомление</button>
       
-      <div v-if="appStore.activeNotifications.length > 0" class="notifications">
+      <div v-if="activeNotifications.length > 0" class="notifications">
         <h4>Уведомления:</h4>
-        <div v-for="notification in appStore.activeNotifications" :key="notification.id" 
+        <div v-for="notification in activeNotifications" :key="notification.id" 
              :class="['notification', `notification-${notification.type}`]">
           <strong>{{ notification.title }}</strong>
           <p>{{ notification.message }}</p>
-          <button @click="appStore.removeNotification(notification.id)">✕</button>
+          <button @click="handleRemoveNotification(notification.id)">✕</button>
         </div>
       </div>
     </div>
@@ -150,7 +150,26 @@ export default {
     ...mapState(useUserStore, ['users']),
     
     // Маппинг состояния из app store
-    ...mapState(useAppStore, ['theme', 'language', 'sidebarCollapsed', 'activeNotifications']),
+    ...mapState(useAppStore, ['sidebarCollapsed', 'activeNotifications']),
+    
+    // Computed свойства с getter и setter для theme и language
+    theme: {
+      get() {
+        return this.appStore.theme
+      },
+      set(value) {
+        this.appStore.setTheme(value)
+      }
+    },
+    
+    language: {
+      get() {
+        return this.appStore.language
+      },
+      set(value) {
+        this.appStore.setLanguage(value)
+      }
+    },
     
     // Валидация email
     isEmailValid() {
@@ -158,21 +177,19 @@ export default {
     }
   },
   
+  created() {
+    // Получаем экземпляры stores
+    this.authStore = useAuthStore()
+    this.userStore = useUserStore()
+    this.appStore = useAppStore()
+  },
+  
   methods: {
-    // Маппинг действий из auth store
-    ...mapActions(useAuthStore, ['login', 'logout']),
-    
-    // Маппинг действий из user store
-    ...mapActions(useUserStore, ['loadUsers']),
-    
-    // Маппинг действий из app store
-    ...mapActions(useAppStore, ['setTheme', 'setLanguage', 'toggleSidebar', 'addNotification', 'removeNotification']),
-    
     // Обработка входа
     async handleLogin() {
-      const result = await this.login(this.loginForm)
+      const result = await this.authStore.login(this.loginForm)
       if (result.success) {
-        this.addNotification({
+        this.appStore.addNotification({
           type: 'success',
           title: 'Успех!',
           message: 'Вы успешно вошли в систему',
@@ -183,8 +200,8 @@ export default {
     
     // Обработка выхода
     handleLogout() {
-      this.logout()
-      this.addNotification({
+      this.authStore.logout()
+      this.appStore.addNotification({
         type: 'info',
         title: 'Выход',
         message: 'Вы вышли из системы',
@@ -194,7 +211,7 @@ export default {
     
     // Добавление тестового уведомления
     addTestNotification() {
-      this.addNotification({
+      this.appStore.addNotification({
         type: 'info',
         title: 'Тестовое уведомление',
         message: 'Это тестовое уведомление для демонстрации',
@@ -210,13 +227,33 @@ export default {
     // Форматирование валюты
     formatCurrency(amount) {
       return formatters.currency(amount)
+    },
+    
+
+    
+    handleToggleSidebar() {
+      this.appStore.toggleSidebar()
+    },
+    
+    handleRemoveNotification(id) {
+      this.appStore.removeNotification(id)
+    },
+    
+    // Инициализация auth store
+    initialize() {
+      this.authStore.initialize()
+    },
+    
+    // Загрузка пользователей
+    async loadUsers() {
+      await this.userStore.loadUsers()
     }
   },
   
   mounted() {
     // Инициализация stores
-    this.$store.initialize()
-    this.userStore.initialize()
+    this.initialize()
+    this.loadUsers()
     this.appStore.initialize()
   }
 }
